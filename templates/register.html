@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Registration | SVSS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header compact">
+  <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='svss-logo.webp') }}" alt="SVSS college logo"></a>
+  <div class="header-caption">STAFF MANAGEMENT PORTAL</div>
+</header>
+<main class="form-wrap">
+  <div class="form-heading"><span class="eyebrow">SVSS / STAFF PORTAL</span><h1>Staff Registration</h1><p>Enter the staff member's details below.</p></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  <form method="post" enctype="multipart/form-data" class="registration-form">
+    <section class="form-section">
+      <div class="section-title"><b>01</b><div><h2>Basic information</h2><p>Identity and account details</p></div></div>
+      <div class="fields">
+        <label>Staff Name *<input name="staff_name" required value="{{ data.get('staff_name','') }}" placeholder="Enter full name"></label>
+        <label>Username *<input name="username" required value="{{ data.get('username','') }}" placeholder="Create username"></label>
+        <label>Password *<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"><small>Password is stored securely as a hash.</small></label>
+        <label>Gender *<select name="gender" required><option value="">Select gender</option>{% for x in ['Female','Male','Other','Prefer not to say'] %}<option {% if data.get('gender')==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+        <label>Education Qualification *<input name="education" required value="{{ data.get('education','') }}" placeholder="e.g. M.E., M.Sc., B.Tech"></label>
+        <label>Department *<input name="department" required value="{{ data.get('department','') }}" placeholder="Enter department"></label>
+        <label>Branch &amp; Class *<input name="branch_class" required value="{{ data.get('branch_class','') }}" placeholder="e.g. Computer / Second Year"></label>
+        <label>Subject *<input name="subject" required value="{{ data.get('subject','') }}" placeholder="Enter subject"></label>
+      </div>
+    </section>
+    <section class="form-section">
+      <div class="section-title"><b>02</b><div><h2>Contact details</h2><p>How the institution can contact you</p></div></div>
+      <div class="fields">
+        <label>Contact Number *<input name="contact_no" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required value="{{ data.get('contact_no','') }}" placeholder="10-digit mobile number"></label>
+        <label>Email ID *<input type="email" name="email" required value="{{ data.get('email','') }}" placeholder="name@example.com"></label>
+        <label class="full">Address *<textarea name="address" required rows="3" placeholder="Enter complete address">{{ data.get('address','') }}</textarea></label>
+        <label>Pincode *<input name="pincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required value="{{ data.get('pincode','') }}" placeholder="6-digit pincode"></label>
+      </div>
+    </section>
+    <section class="form-section">
+      <div class="section-title"><b>03</b><div><h2>Personal details</h2><p>Additional staff information</p></div></div>
+      <div class="fields">
+        <label>Date of Birth *<input type="date" name="birth_date" required value="{{ data.get('birth_date','') }}"></label>
+        <label>Blood Group<select name="blood_group"><option value="">Select blood group</option>{% for x in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}<option {% if data.get('blood_group')==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+        <label class="full">Staff Photo<input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp"><small>JPG, PNG or WEBP · Maximum 5 MB</small></label>
+      </div>
+    </section>
+    <section class="form-section">
+      <div class="section-title"><b>04</b><div><h2>Employment details</h2><p>Appointment and current status</p></div></div>
+      <div class="fields">
+        <label>Joining Date *<input type="date" name="joining_date" required value="{{ data.get('joining_date','') }}"></label>
+        <label>Employment Type *<select name="employment_type" required><option value="">Select type</option>{% for x in ['Full Time','Part Time','Visiting'] %}<option {% if data.get('employment_type')==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+        <label>Staff Status *<select name="staff_status" required><option value="">Select status</option>{% for x in ['Active','Inactive'] %}<option {% if data.get('staff_status')==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+      </div>
+    </section>
+    <div class="form-actions"><a class="back-link" href="{{ url_for('home') }}">← Back</a><button class="primary-btn" type="submit">Submit Registration <span>↗</span></button></div>
+  </form>
+</main>
+<footer>© SVSS · Staff Registration System</footer>
+</body></html>

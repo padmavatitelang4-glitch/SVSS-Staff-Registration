@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVSS | Staff Registration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <img src="{{ url_for('static', filename='svss-logo.webp') }}" alt="SVSS college logo">
+  <div class="header-caption">STAFF MANAGEMENT PORTAL</div>
+</header>
+<main class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">WELCOME TO SVSS</span>
+    <h1>Staff Registration<br><em>Portal</em></h1>
+    <p>A simple, secure and organized way to register staff details.</p>
+    <a class="primary-btn" href="{{ url_for('register') }}">Register Staff <span>↗</span></a>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-mark">SVSS</div>
+    <div class="panel-line"></div>
+    <h2>Staff Details</h2>
+    <p>Complete the registration form with accurate information.</p>
+    <div class="mini-tags"><span>Secure</span><span>Digital</span><span>Easy to use</span></div>
+  </div>
+</main>
+<footer>© SVSS · Staff Registration System</footer>
+</body></html>
